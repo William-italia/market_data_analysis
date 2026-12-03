@@ -55,36 +55,41 @@ CREATE TABLE cash_register_sessions (
     PRIMARY KEY(session_no)
 );
 
+CREATE TABLE payments (
+    payment_id      INT             GENERATED ALWAYS AS IDENTITY,
+    payment_type    VARCHAR(10)     NOT NULL CHECK (payment_type IN ('crédito', 'débito', 'dinheiro', 'pix', 'voucher')),
+    PRIMARY KEY(payment_id)
+);
+
 CREATE TABLE sales (
     sale_no         BIGINT          GENERATED ALWAYS AS IDENTITY,
     session_no      BIGINT          NOT NULL REFERENCES cash_register_sessions(session_no),
-    sale_items_no   BIGINT          NOT NULL REFERENCES sale_items(sale_items_no)
-    pagamentos -- 
-    sale_datetime   TIMESTAMPTZ    TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    total_amount    NUMERIC(12, 2)
+    sale_datetime   TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    total_amount    NUMERIC(12, 2)  NOT NULL,
+
+    created_at      TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY(sale_no)
 );
 
+
+CREATE TABLE sale_payments (
+    sales_no        BIGINT          NOT NULL REFERENCES sales(sale_no), 
+    payment_id      INT             NOT NULL REFERENCES payments(payment_id) 
+    value_pay       NUMERIC(12, 2)  NOT NULL,
+    created_at      TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+);
 -- tabelas payments com id de sale para possibilitar q a venda tenha x metodos de pagamento 
 
 CREATE TABLE sale_items (
-    sale_items_no   BIGINT         GENERATED ALWAYS AS IDENTITY,
-    product_no      BIGINT         NOT NULL REFERENCES products(product_no),
-    quantity        INT            NOT NULL,
-    crr_unit_price  NUMERIC(12, 2) NOT NULL,
+    sale_items_no   BIGINT          GENERATED ALWAYS AS IDENTITY,
+    product_no      BIGINT          NOT NULL REFERENCES products(product_no),
+    sale_no         BIGINT          NOT NULL REFERENCES sale(sale_no),
+    quantity        INT             NOT NULL,
+    crr_unit_price  NUMERIC(12, 2)  NOT NULL,
     -- PROMOCOES seram puxadas de outra tabela 
     PRIMARY KEY(sale_items_no)
 );
 
-CREATE TABLE n(
-    _no     INT     NOT NULL,
-    PRIMARY KEY(_no)
-);
-
-CREATE TABLE n(
-    _no     INT     NOT NULL,
-    PRIMARY KEY(_no)
-);
 
 CREATE TABLE n(
     _no     INT     NOT NULL,
