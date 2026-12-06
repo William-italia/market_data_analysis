@@ -11,13 +11,13 @@ CREATE TABLE stores (
     store_name      VARCHAR(100)    NOT NULL,
     cnpj            CHAR(14)        NOT NULL UNIQUE,
     cidade          VARCHAR(100)    NOT NULL,
-    estado          CHAR(4)         NOT NULL,
+    estado          CHAR(2)         NOT NULL,
     endereco        VARCHAR(200),
     cep             CHAR(8),
     opening_date    DATE            NOT NULL,
     is_active       BOOLEAN         NOT NULL DEFAULT TRUE,
     updated_at      DATE,
-    created_at      TIMESTAMP       NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at      TIMESTAMPTZ       NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY(store_no)
 );
 
@@ -80,7 +80,8 @@ CREATE TABLE store_products (
     product_no       BIGINT         NOT NULL REFERENCES products(product_no),
     unit_price       NUMERIC(12, 2) NOT NULL,
     is_available     BOOLEAN        NOT NULL DEFAULT TRUE,
-    PRIMARY KEY(store_product_no)
+    PRIMARY KEY(store_product_no),
+    UNIQUE(store_no, product_no)
 );
 
 CREATE TABLE inventory (
@@ -136,9 +137,9 @@ CREATE TABLE sale_payments_events (
 
 CREATE TABLE sale_items (
     sale_item_no    BIGINT          GENERATED ALWAYS AS IDENTITY,
-    str_product_no  BIGINT          NOT NULL REFERENCES store_products(store_product_no),
+    store_product_no  BIGINT          NOT NULL REFERENCES store_products(store_product_no),
     sale_no         BIGINT          NOT NULL REFERENCES sales(sale_no),
-    quantity        INT             NOT NULL,
+    quantity        NUMERIC(12, 2)  NOT NULL,
     unit_price      NUMERIC(12, 2)  NOT NULL,
     -- PROMOCOES seram puxadas de outra tabela
     PRIMARY KEY(sale_item_no)
