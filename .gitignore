@@ -1,0 +1,21 @@
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+*.pem
+*.key
+CLAUDE.md
+
+# Dumps e backups locais
+*.dump
+*.backup
+*.bak
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*~

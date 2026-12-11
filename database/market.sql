@@ -205,3 +205,16 @@ CREATE TABLE cash_register_closings (
 -- );
 
 -- tabela de promoções, fornecedores, items comprados do fornecedor, inventario dos lotes
+
+-- gerentes
+
+CREATE TABLE managers (
+    manager_no      INT             GENERATED ALWAYS AS IDENTITY,
+    emp_no          INT             NOT NULL REFERENCES employees(emp_no),
+    store_no        INT             NOT NULL REFERENCES stores(store_no),
+    start_date      DATE            NOT NULL DEFAULT CURRENT_DATE,
+    end_date        DATE,
+    is_active       BOOLEAN         NOT NULL DEFAULT TRUE,
+    created_at      TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(manager_no)
+);
