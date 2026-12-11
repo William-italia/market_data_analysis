@@ -10,10 +10,10 @@ CREATE TABLE stores (
     store_no        INT             NOT NULL,
     store_name      VARCHAR(100)    NOT NULL,
     cnpj            CHAR(14)        NOT NULL UNIQUE,
-    cidade          VARCHAR(100)    NOT NULL,
-    estado          CHAR(2)         NOT NULL,
-    endereco        VARCHAR(200),
-    cep             CHAR(8),
+    city            VARCHAR(100)    NOT NULL,
+    state           CHAR(2)         NOT NULL,
+    address         VARCHAR(200),
+    zip_code        CHAR(8),
     opening_date    DATE            NOT NULL,
     is_active       BOOLEAN         NOT NULL DEFAULT TRUE,
     updated_at      DATE,
@@ -205,16 +205,3 @@ CREATE TABLE cash_register_closings (
 -- );
 
 -- tabela de promoções, fornecedores, items comprados do fornecedor, inventario dos lotes
-
--- gerentes
-
-CREATE TABLE managers (
-    manager_no      INT             GENERATED ALWAYS AS IDENTITY,
-    emp_no          INT             NOT NULL REFERENCES employees(emp_no),
-    store_no        INT             NOT NULL REFERENCES stores(store_no),
-    start_date      DATE            NOT NULL DEFAULT CURRENT_DATE,
-    end_date        DATE,
-    is_active       BOOLEAN         NOT NULL DEFAULT TRUE,
-    created_at      TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY(manager_no)
-);
