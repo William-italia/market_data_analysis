@@ -1,9 +1,21 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { EmployeesModule } from './employees/employees.module.js';
 import { StoresModule } from './stores/stores.module.js';
+import { Store } from './stores/entities/store.entity.js';
+import { Employee } from './employees/entities/employee.entity.js';
 
 @Module({
-  imports: [EmployeesModule, StoresModule],
+  imports: [TypeOrmModule.forRoot({
+    type: 'better-sqlite3',
+    database: 'market.db',
+    // autoLoadEntities: true,
+    entities: [Store, Employee],
+    synchronize: true,
+  }), 
+  EmployeesModule, 
+  StoresModule
+  ],
   controllers: [],
   providers: [],
 })
