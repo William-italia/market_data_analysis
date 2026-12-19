@@ -22,7 +22,7 @@ CREATE TABLE stores (
 );
 
 CREATE TABLE employees (
-    emp_no          INT             GENERATED ALWAYS AS IDENTITY,
+    emp_id          INT             GENERATED ALWAYS AS IDENTITY,
     birth_date      DATE            NOT NULL,
     first_name      VARCHAR(14)     NOT NULL,
     last_name       VARCHAR(16)     NOT NULL,
@@ -30,7 +30,7 @@ CREATE TABLE employees (
     hire_date       DATE            NOT NULL,
     created_at      TIMESTAMP       NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      DATE,
-    PRIMARY KEY(emp_no)
+    PRIMARY KEY(emp_id)
 );
 
 CREATE TABLE cash_register (
@@ -42,7 +42,7 @@ CREATE TABLE cash_register (
 
 CREATE TABLE cashiers (
     cashier_co      INT             NOT NULL,
-    emp_no          INT             NOT NULL REFERENCES employees(emp_no),
+    emp_id          INT             NOT NULL REFERENCES employees(emp_id),
     is_active       BOOLEAN         NOT NULL DEFAULT TRUE,
     PRIMARY KEY(cashier_co)
 );

@@ -73,7 +73,7 @@ Essa identificação permite distinguir as diferentes lojas e estabelecer relaci
 
 A tabela **`employees`** armazena os dados cadastrais dos funcionários da empresa.
 
-Cada funcionário recebe um identificador único (`emp_no`), gerado automaticamente pelo PostgreSQL.
+Cada funcionário recebe um identificador único (`emp_id`), gerado automaticamente pelo PostgreSQL.
 
 ### Principais responsabilidades
 
@@ -94,7 +94,7 @@ A separação entre funcionários e operadores permite distinguir o cadastro ger
 
 A tabela **`cashiers`** identifica os funcionários que desempenham a função de operador de caixa.
 
-Cada registro possui um identificador próprio (`cashier_co`) e uma referência ao funcionário correspondente (`emp_no`).
+Cada registro possui um identificador próprio (`cashier_co`) e uma referência ao funcionário correspondente (`emp_id`).
 
 ### Principais responsabilidades
 
