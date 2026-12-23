@@ -19,3 +19,6 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+# Script local de dados sintéticos (por enquanto)
+generate_employees.py
