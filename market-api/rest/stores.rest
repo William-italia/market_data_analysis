@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:3000/stores
+
+### post
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "storeName": "Loja Centro",
+    "cnpj": "11222333000181",
+    "city": "São Paulo",
+    "state": "SP",
+    "openingDate": "2026-01-15"
+}
+
+### get all
+
+GET {{baseUrl}}
+
+### get by id
+
+GET {{baseUrl}}/1
+
+### update
+
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "city": "Campinas"
+}
+
+### delete
+
+DELETE {{baseUrl}}/1

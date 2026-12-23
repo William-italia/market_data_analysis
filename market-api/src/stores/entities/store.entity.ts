@@ -1,8 +1,12 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('stores')
-export class Store {  
-
+export class StoreEntity {
   @PrimaryGeneratedColumn('increment', { name: 'store_no' })
   storeNo: number;
 
