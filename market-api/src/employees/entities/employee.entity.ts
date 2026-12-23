@@ -1,14 +1,13 @@
 import {
-  Check,
   Column,
   CreateDateColumn,
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { Gender } from '../enums/gender.enum.js';
 
 @Entity('employees')
-// @Check(`"gender" IN ('M', 'F')`)
-export class Employee {
+export class EmployeeEntity {
   @PrimaryGeneratedColumn('increment', { name: 'emp_id' })
   empId: number;
 
@@ -22,7 +21,7 @@ export class Employee {
   lastName: string;
 
   @Column({ type: 'varchar', length: 1 })
-  gender: 'M' | 'F';
+  gender: Gender;
 
   @Column({ name: 'hire_date', type: 'date' })
   hireDate: string;

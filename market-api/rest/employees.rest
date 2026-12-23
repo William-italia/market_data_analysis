@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000/employees
+
+### post
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "firstName": "Maria",
+    "lastName": "Souza",
+    "birthDate": "1995-03-12",
+    "hireDate": "2026-08-05",
+    "gender": "F"
+}
+
+### get all
+
+GET {{baseUrl}}
+
+### get by id
+
+GET {{baseUrl}}/1
+
+
+### update (troque o 1 por um id que exista)
+
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "lastName": "Silva"
+}
+
+### delete
+
+DELETE {{baseUrl}}/1
