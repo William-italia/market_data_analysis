@@ -2,8 +2,10 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { CashRegisterEntity } from '../../cash-registers/entities/cash-register.entity.js';
 
 @Entity('stores')
 export class StoreEntity {
@@ -40,4 +42,7 @@ export class StoreEntity {
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
+
+  @OneToMany(() => CashRegisterEntity, (cashRegister) => cashRegister.store)
+  cashRegisters: CashRegisterEntity[];
 }
